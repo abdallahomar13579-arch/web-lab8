@@ -38,3 +38,69 @@ function requestCounter(req, res, next) {
   next();
 }
 
+// Register middlewares before static files and routes
+app.use(requestLogger);
+app.use(requestCounter);
+
+// Serve static files from public/
+app.use(express.static(publicDir));
+
+// Routes
+app.get("/hello", (req, res) => {
+  res.type("text/plain").send("Hello from Abdallah's server");
+});
+
+app.get("/robots.txt", (req, res) => {
+  res.type("text/plain").send("User-agent: *\nDisallow: /api/admin\n");
+});
+
+app.get("/old-page", (req, res) => {
+  res.redirect("/hello");
+});
+
+app.get("/api/courses", (req, res) => {
+  res.json(COURSES);
+});
+
+app.get("/api/status", (req, res) => {
+  res.json({
+    status: "ok",
+    nodeVersion: process.version,
+    uptimeSeconds: Math.floor(process.uptime())
+  });
+});
+
+app.get("/api/headers", (req, res) => {
+  res.json({
+    "User-Agent": req.get("user-agent") ?? null,
+    Accept: req.get("accept") ?? null
+  });
+});
+
+app.post("/api/subscribe", (req, res) => {
+  res.status(201).json({ subscribed: true });
+});
+
+app.get("/api/admin", (req, res) => {
+  res.status(403).json({ error: "Forbidden" });
+});
+
+app.get("/api/stats", (req, res) => {
+  res.json({
+    requestsServed,
+    programme: PROGRAMME_INFO.name
+  });
+});
+
+// Express 5 compatible 404 fallback (placed after all valid routes)
+app.use((req, res) => {
+  if (req.path.startsWith("/api")) {
+    res.status(404).json({ error: "Not found" });
+    return;
+  }
+  res.status(404).type("text/plain").send("404 - Page not found");
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});
