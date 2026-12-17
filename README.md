@@ -1,1 +1,7 @@
-ÿþ
+# Assignment 8 â€” Study Programme Info Server
+
+## How to Install and Run
+
+```bash
+npm install
+npm start
