@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applied Systems &amp; Web Foundations</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="card">
+      <p class="eyebrow">Study Programme Information Server</p>
+      <h1>Applied Systems &amp; Web Foundations</h1>
+      <p>
+        Welcome to the information portal for the Applied Systems &amp; Web Foundations
+        programme. This track introduces students to core computing concepts, HTTP
+        request/response cycles, status codes, and how a lightweight backend serves both
+        static assets and JSON endpoints. Use the controls below to inspect live server
+        routes directly from your browser.
+      </p>
+    </header>
+
+    <section class="card" aria-label="API Explorer">
+      <h2>Route Explorer</h2>
+      <div class="button-grid">
+        <button type="button" data-method="GET" data-path="/api/courses">
+          GET /api/courses
+        </button>
+        <button type="button" data-method="GET" data-path="/api/status">
+          GET /api/status
+        </button>
+        <button type="button" data-method="GET" data-path="/api/headers">
+          GET /api/headers
+        </button>
+        <button type="button" data-method="POST" data-path="/api/subscribe">
+          POST /api/subscribe
+        </button>
+        <button type="button" data-method="GET" data-path="/api/admin">
+          GET /api/admin
+        </button>
+        <button type="button" data-method="GET" data-path="/api/stats">
+          GET /api/stats
+        </button>
+        <button type="button" data-method="GET" data-path="/api/does-not-exist">
+          GET /api/does-not-exist (404)
+        </button>
+        <button type="button" data-method="GET" data-path="/missing-page">
+          GET /missing-page (404)
+        </button>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Response Output">
+      <div class="response-header">
+        <h2>Response</h2>
+        <span id="status-badge" class="status-badge">Idle</span>
+      </div>
+      <pre id="response-output">Click any route button above to send a request.</pre>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
